@@ -2,166 +2,200 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Meus Links de Afiliado | Shopee</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Links - Editor Fácil</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            background: #f5f7fb;
-            font-family: system-ui, 'Segoe UI', 'Inter', sans-serif;
-            padding: 2rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
+            background: #f2f4f8;
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            padding: 2rem 1rem;
         }
-        .card-container {
-            max-width: 1000px;
-            width: 100%;
-            background: white;
-            border-radius: 2rem;
-            padding: 2rem;
-            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
         }
-        h1 {
-            font-size: 1.8rem;
-            margin-bottom: 0.5rem;
-            color: #1e293b;
-        }
-        .sub {
-            color: #475569;
+        .header {
+            text-align: center;
             margin-bottom: 2rem;
-            border-left: 4px solid #ee4d2d;
-            padding-left: 1rem;
         }
-        .product {
-            background: #f8fafc;
-            border-radius: 1.2rem;
-            padding: 1.2rem 1.5rem;
-            margin-bottom: 1.2rem;
+        h1 { color: #1e293b; font-size: 1.8rem; }
+        .sub { color: #475569; margin-top: 0.25rem; }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
             transition: 0.2s;
             border: 1px solid #e2e8f0;
         }
-        .product:hover {
-            background: white;
-            border-color: #ee4d2d40;
-            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
-        }
-        .product h3 {
+        .card h3 {
             display: flex;
             align-items: center;
             gap: 8px;
-            color: #0f172a;
+            margin-bottom: 0.5rem;
         }
         .badge {
-            font-size: 0.7rem;
             background: #ee4d2d10;
             color: #ee4d2d;
+            font-size: 0.7rem;
             padding: 2px 10px;
-            border-radius: 40px;
+            border-radius: 30px;
         }
-        .link-area {
-            margin: 12px 0 0 0;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 12px;
+        .desc {
+            color: #334155;
+            font-size: 0.9rem;
+            margin: 0.5rem 0 1rem;
         }
         .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             background: #ee4d2d;
             color: white;
             text-decoration: none;
-            padding: 8px 24px;
+            padding: 8px 20px;
             border-radius: 40px;
             font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            margin-top: 0.5rem;
             transition: 0.2s;
         }
-        .btn:hover {
-            background: #c53f1f;
-            transform: scale(0.98);
+        .btn:hover { background: #c53f1f; }
+        .editor-panel {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border: 1px solid #cbd5e1;
         }
-        .raw-link {
-            font-size: 0.7rem;
-            color: #5b6e8c;
-            word-break: break-all;
+        .editor-panel h3 { margin-bottom: 1rem; font-size: 1.2rem; }
+        .editor-field {
+            margin-bottom: 1rem;
+        }
+        label {
+            font-weight: 500;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        input {
+            width: 100%;
+            padding: 0.7rem;
+            border-radius: 1rem;
+            border: 1px solid #cbd5e1;
             font-family: monospace;
         }
-        .erro-simulado {
-            background: #fee2e2;
-            color: #b91c1c;
-            font-size: 0.7rem;
-            padding: 4px 12px;
-            border-radius: 30px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
+        button {
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-weight: 500;
         }
-        .instrucao {
-            margin-top: 2rem;
-            padding-top: 1rem;
-            border-top: 1px solid #e2e8f0;
+        button:hover { background: #0f172a; }
+        .success {
+            color: #15803d;
+            margin-top: 0.5rem;
             font-size: 0.8rem;
-            color: #334155;
-            background: #f1f5f9;
-            border-radius: 1rem;
-            padding: 1rem;
         }
-        code {
-            background: #e2e8f0;
-            padding: 2px 6px;
-            border-radius: 12px;
-            font-size: 0.75rem;
+        .footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 2rem;
+            color: #64748b;
         }
     </style>
 </head>
 <body>
-<div class="card-container">
-    <h1>🛍️ Meus produtos recomendados</h1>
-    <div class="sub">Links de afiliado – você ajuda o projeto e ainda garante ofertas</div>
-
-    <!-- PRODUTO 1 -->
-    <div class="product">
-        <h3>📦 Oferta especial #1 <span class="badge">🔥 Mais vendido</span></h3>
-        <p style="margin: 6px 0 8px; color: #2d3e5f;">Produto com alta procura. Clique e confira na Shopee.</p>
-        <div class="link-area">
-            <a href="https://s.shopee.com.br/8Kn1PjImA1" target="_blank" class="btn">
-                <span>🔗</span> Comprar agora
-            </a>
-            <span class="raw-link">s.shopee.com.br/8Kn1PjImA1</span>
-            <!-- se quiser mostrar um aviso de possível 404, apenas visual -->
-            <span class="erro-simulado" style="background:#e6f7e6; color:#2e7d32;">✔️ Link testado (se der 404, troque abaixo)</span>
-        </div>
+<div class="container">
+    <div class="header">
+        <h1>🛍️ Meus Produtos</h1>
+        <div class="sub">Links de afiliado Shopee – editáveis direto aqui</div>
     </div>
 
-    <!-- PRODUTO 2 -->
-    <div class="product">
-        <h3>⚡ Super desconto #2 <span class="badge">⭐ Imperdível</span></h3>
-        <p style="margin: 6px 0 8px; color: #2d3e5f;">Avaliações positivas e entrega rápida.</p>
-        <div class="link-area">
-            <a href="https://s.shopee.com.br/5Aq0o2sf0m" target="_blank" class="btn">
-                <span>🔗</span> Garantir oferta
-            </a>
-            <span class="raw-link">s.shopee.com.br/5Aq0o2sf0m</span>
-            <span class="erro-simulado" style="background:#e6f7e6; color:#2e7d32;">✔️ Link ativo (verifique se redireciona)</span>
-        </div>
+    <div class="products" id="productsContainer">
+        <!-- os cards serão gerados via JS -->
     </div>
 
-    <div class="instrucao">
-        <strong>🔧 O erro 404 que você informou:</strong> pode ser porque o link encurtado da Shopee não está mais válido. <br><br>
-        ✅ <strong>Como corrigir agora mesmo:</strong>
-        <ul style="margin-left: 1.5rem; margin-top: 6px;">
-            <li>Teste os links acima clicando em "Comprar agora" – se der 404, <strong>você precisa de novos links de afiliado</strong>.</li>
-            <li>Para trocar os links, edite os <code>href="..."</code> dentro deste arquivo HTML (basta substituir pelo link novo).</li>
-            <li>Se os links são seus e funcionam em outro lugar, copie o endereço final (após o redirecionamento) e cole no lugar do encurtado.</li>
-        </ul>
-        <p style="margin-top: 10px;">💡 <strong>Dica:</strong> gere novos links pela plataforma de afiliados da Shopee e atualize manualmente no código.</p>
+    <div class="editor-panel">
+        <h3>✏️ Editar meus links (fácil demais)</h3>
+        <div class="editor-field">
+            <label>🔗 Link do Produto 1:</label>
+            <input type="text" id="link1" placeholder="https://s.shopee.com.br/..." value="https://s.shopee.com.br/8Kn1PjImA1">
+        </div>
+        <div class="editor-field">
+            <label>🔗 Link do Produto 2:</label>
+            <input type="text" id="link2" placeholder="https://s.shopee.com.br/..." value="https://s.shopee.com.br/5Aq0o2sf0m">
+        </div>
+        <button id="saveBtn">💾 Salvar e atualizar botões</button>
+        <div id="msg" class="success"></div>
+        <p style="font-size: 0.7rem; margin-top: 0.8rem; color:#475569;">✅ Os links ficam salvos no seu navegador. Recarregue a página e eles continuam aqui.</p>
+    </div>
+    <div class="footer">
+        Clique em "Salvar" – os botões "Comprar" serão atualizados com seus links.
     </div>
 </div>
+
+<script>
+    // Produtos fixos (apenas os links são editáveis)
+    const produtos = [
+        { id: 1, titulo: "⭐ Oferta Especial #1", descricao: "Produto com alta procura e desconto relâmpago.", icone: "📦" },
+        { id: 2, titulo: "🚀 Super Promoção #2", descricao: "Frete grátis para todo Brasil. Aproveite!", icone: "⚡" }
+    ];
+
+    function renderizarLinks(link1, link2) {
+        const container = document.getElementById('productsContainer');
+        if (!container) return;
+        
+        container.innerHTML = '';
+        const links = [link1, link2];
+        
+        produtos.forEach((prod, idx) => {
+            const linkAtual = links[idx] || '#';
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <h3>${prod.icone} ${prod.titulo} <span class="badge">Afiliado</span></h3>
+                <div class="desc">${prod.descricao}</div>
+                <a href="${linkAtual}" target="_blank" rel="noopener noreferrer" class="btn">
+                    🔗 Comprar agora
+                </a>
+                <div style="font-size:0.6rem; color:#94a3b8; margin-top:0.8rem; word-break:break-all;">
+                    link: ${linkAtual.length > 50 ? linkAtual.substring(0, 50)+'…' : linkAtual}
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function carregarLinksSalvos() {
+        const saved1 = localStorage.getItem('shopee_link1');
+        const saved2 = localStorage.getItem('shopee_link2');
+        if (saved1) document.getElementById('link1').value = saved1;
+        if (saved2) document.getElementById('link2').value = saved2;
+        renderizarLinks(saved1 || document.getElementById('link1').value, saved2 || document.getElementById('link2').value);
+    }
+
+    function salvarLinks() {
+        const link1 = document.getElementById('link1').value.trim();
+        const link2 = document.getElementById('link2').value.trim();
+        if (link1) localStorage.setItem('shopee_link1', link1);
+        if (link2) localStorage.setItem('shopee_link2', link2);
+        renderizarLinks(link1, link2);
+        const msg = document.getElementById('msg');
+        msg.textContent = '✅ Links atualizados com sucesso! Os botões já funcionam.';
+        setTimeout(() => { msg.textContent = ''; }, 2500);
+    }
+
+    document.getElementById('saveBtn').addEventListener('click', salvarLinks);
+    carregarLinksSalvos();
+</script>
 </body>
 </html>
